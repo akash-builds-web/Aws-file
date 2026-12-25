@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Saheli Live Location</title><link rel="stylesheet" href="style.css"></head>
+<body><h1>Saheli Live Location</h1>
+<div class="card"><h2 id="mode">Load ho raha hai…</h2><p id="info"></p><a id="map" class="btn hide" target="_blank" rel="noopener noreferrer">Map par dekhein</a><a class="btn red" href="tel:112">112 call karein</a></div>
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const un = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const [id, k] = location.hash.slice(1).split('.');
+async function load() {
+  try {
+    const r = await fetch(window.SAHELI_API + '?id=' + encodeURIComponent(id));
+    if (r.status === 404) { $('#mode').textContent = 'Session nahi mila ya khatam ho gaya'; return; }
+    if (!r.ok) throw 0;
+    const { data, updated } = await r.json(), [iv, enc] = data.split('.');
+    const key = await crypto.subtle.importKey('raw', un(k), 'AES-GCM', false, ['decrypt']);
+    const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(iv) }, key, un(enc))));
+    $('#mode').textContent = d.duress ? '🚨 MAJBOORI ALERT: use call na karein, turant 112 ko batayein' : d.mode === 'sos' ? '🚨 SOS chalu hai' : d.mode === 'missed' ? '⚠️ Check-in miss hua, turant call karein' : d.mode === 'trip' ? '🛺 Safar chalu hai' : '✅ Usne safe mark kiya';
+    const age = Math.max(0, Math.round(Date.now() / 1000 - updated));
+    $('#info').textContent = `Aakhri update ${age < 90 ? age + ' second' : Math.round(age / 60) + ' minute'} pehle` + (age > 90 && d.mode !== 'safe' ? '. Updates ruk gaye hain, turant sampark karein.' : '');
+    if (d.lat) { $('#map').href = `https://maps.google.com/?q=${d.lat},${d.lng}`; $('#map').classList.remove('hide'); }
+  } catch { $('#info').textContent = 'Update nahi mila, dobara koshish ho rahi hai…'; }
+}
+load(); setInterval(load, 10000);
+</script></body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculator</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<div id="setup" class="card hide">
+  <h1>Saheli AI 🌸</h1><p>Raaste par aur phone par, aapki saathi.</p>
+  <p class="muted">App calculator jaisa dikhega. PIN likh kar "=" dabane par khulega.</p>
+  <input id="pin1" inputmode="numeric" maxlength="8" placeholder="Secret PIN (4-8 ank)">
+  <input id="pin2" inputmode="numeric" maxlength="8" placeholder="Duress PIN (alag hona chahiye)">
+  <p class="muted">Duress PIN: koi majboor kare to ye daalein. Screen par SOS band dikhega, par chalta rahega.</p>
+  <button id="savePins">Shuru karein</button>
+</div>
+
+<div id="calc" class="hide"><div id="disp">0</div><div id="keys"></div></div>
+
+<main id="app" class="hide">
+  <h1>Saheli AI 🌸</h1><p id="status" class="muted"></p>
+
+  <section data-tab="home">
+    <button id="sos">SOS</button>
+    <div class="grid">
+      <button id="fake" class="alt">📞 Fake call</button><button id="siren" class="alt">🚨 Siren</button>
+      <button id="voice" class="alt">🎙️ "Saheli bachao" suno</button><button id="shake" class="alt">📳 Shake SOS</button>
+      <a class="btn red" href="tel:112">112 Police</a><a class="btn red" href="tel:181">181 Mahila</a>
+      <button id="lock" class="alt">🧮 Calculator</button><button id="practice" class="alt">Practice: OFF</button>
+    </div>
+    <div class="grid" style="margin-top:8px"><button id="locSms">📍 Location SMS</button><button id="shout" class="alt">📢 Bol kar alarm</button><button id="madad" class="alt" style="grid-column:span 2">🆘 Madad card dikhayein</button></div>
+    <div id="quick"></div>
+    <div id="alertBox" class="card hide">
+      <h2>Alert bhejein</h2><p id="alertStatus"></p><div id="sendLinks"></div>
+      <div class="grid"><button id="sentYes" class="alt">✔ Send kar diya</button><button id="sentNo" class="alt">✖ Nahi gaya</button></div><button id="stop" class="green">Main safe hoon (PIN)</button>
+    </div>
+    <div class="card"><h2>Evidence vault (files sirf is phone par)</h2><p class="muted">Screenshot, photo, recording jodein</p><input id="addProof" type="file" multiple>
+      <div id="recs" class="muted">Abhi kuch nahi.</div>
+      <p class="muted">AWS Muhar: file upload nahi hoti, sirf uska fingerprint aur time darj hota hai. Kisi file ko jaanchein:</p><input id="verify" type="file"><p id="verifyOut"></p>
+      <p class="muted">Muhar adalat me saboot ki guarantee nahi hai.</p></div>
+  </section>
+
+  <section data-tab="travel" class="hide">
+    <div class="card"><h2>Safar shuru</h2>
+      <input id="dest" placeholder="Kahan ja rahi hain?">
+      <input id="mins" type="number" min="1" placeholder="Kitne minute lagenge?">
+      <button id="startTrip">Safar shuru + check-in timer</button>
+      <p id="timer" class="big hide"></p>
+      <div id="tripLinks"></div>
+      <button id="safeTrip" class="green hide">Pahunch gayi ✅</button>
+    </div>
+    <div class="card"><h2>Safe map aur raasta</h2><button id="showMap">Map kholein</button><div id="map" class="hide"></div>
+      <p class="muted">Map par manzil tap karein. Lal = andhera report, hara = safe report.</p><p id="routeOut"></p><p id="repList" class="muted"></p>
+      <div class="grid"><button id="repDark" class="red">Yahan andhera hai</button><button id="repSafe" class="green">Yahan safe hai</button></div>
+      <p class="muted">Report bina naam ke, lagbhag 100 m ki jagah ke saath AWS par jaati hai.</p></div>
+    <div class="card"><h2>Gaadi ki photo bhejein</h2><p class="muted">Auto/cab me baithne se pehle number plate.</p>
+      <input id="vehicle" type="file" accept="image/*" capture="environment"><button id="shareVehicle">Share karein</button><input id="vnum" placeholder="Gaadi number, jaise BR01AB1234"><button id="vsms" class="alt">Number SMS karein</button><div id="vehicleLinks"></div>
+    </div>
+    <div class="card"><h2>Paas ke safe places</h2><button id="near">Police, hospital, bazaar dhundho</button>
+      <div id="places"></div><p class="muted">Data: © OpenStreetMap contributors. Busy area ek andaza hai, live bheed nahi.</p>
+    </div>
+  </section>
+
+  <section data-tab="cyber" class="hide">
+    <div class="card"><h2>✨ AI Saheli</h2><textarea id="aiQ" rows="3" maxlength="1500" placeholder="Apni baat likhein, ya kisi ka bheja message paste karein"></textarea>
+      <select id="aiLang"><option value="hi">हिन्दी</option><option value="en">English</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ur">اردو</option></select>
+      <div class="grid"><button id="aiAsk">Poochhein</button><button id="aiCheck" class="alt">Message AI check</button></div>
+      <p id="aiOut" style="white-space:pre-wrap"></p>
+      <p class="muted">Aapka likha text jawab ke liye AWS par jaata hai, hamara app use save nahi karta. AI galat ho sakta hai. Khatre me 112 call karein.</p></div>
+    <div class="card"><h2>Blackmail Help</h2>
+      <ol style="padding-left:18px">
+        <li>Ghabrayein nahi. Galti aapki nahi hai.</li>
+        <li>Paise ya aur photo <b>mat</b> bhejein.</li>
+        <li>Chat delete na karein. Screenshot, number, profile link save karein.</li>
+        <li>Kisi bharosemand bade ko batayein.</li>
+        <li>1930 par call karein ya cybercrime.gov.in par report karein.</li>
+      </ol>
+      <a class="btn red" href="tel:1930">1930 Cyber helpline</a>
+      <a class="btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>
+      <a class="btn alt" href="https://stopncii.org" target="_blank" rel="noopener">StopNCII.org (18+ photos)</a>
+      <a class="btn alt" href="https://takeitdown.ncmec.org" target="_blank" rel="noopener">Take It Down (under 18)</a>
+    </div>
+    <div class="card"><h2>Message / link check</h2>
+      <textarea id="msg" rows="3" placeholder="Dhamki wala message ya link paste karein"></textarea>
+      <button id="checkMsg">Check karein</button><p id="msgOut"></p>
+      <p class="muted">Ye word-matching hai, AI nahi. Galti ho sakti hai.</p>
+    </div>
+    <div class="card"><h2>Photo detail check</h2>
+      <input id="photo" type="file" accept="image/*"><p id="photoOut"></p>
+      <button id="aiPhoto" class="alt">✨ AI se photo dikhayein</button><p id="aiPhotoOut" style="white-space:pre-wrap"></p>
+      <p class="muted">AI button dabane par photo AWS par jaati hai. Niji ya nangi tasveer kabhi upload na karein, uske liye StopNCII / Take It Down use karein. Ye deepfake ki pakki jaanch nahi hai.</p>
+      <div id="photoHelp" class="hide"><button id="photoSave" class="alt">Saboot vault me save karein</button><a class="btn red" href="tel:1930">1930 call</a><a class="btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report karein</a><a class="btn alt" href="https://stopncii.org" target="_blank" rel="noopener">StopNCII (18+)</a><a class="btn alt" href="https://takeitdown.ncmec.org" target="_blank" rel="noopener">Take It Down (under 18)</a></div>
+      <p class="muted">Photo phone se bahar nahi jaati. Ye deepfake detector nahi hai; "kam risk" ka matlab photo asli hai, aisa nahi.</p>
+    </div>
+    <div class="card"><h2>Apne adhikaar jaanein</h2><p><b>Zero FIR:</b> ghatna kahin bhi hui ho, kisi bhi police station me FIR likhwa sakti hain.</p><p><b>Stalking:</b> mana karne ke baad bhi peecha karna ya online baar-baar contact karna apradh hai.</p><p><b>Cyber shikayat:</b> cybercrime.gov.in par ya 1930 par. Screenshot, number aur link saath rakhein.</p></div>
+    <div class="card"><h2>Fake profile report</h2><ol style="padding-left:18px"><li>Profile ka link aur screenshot save karein (vault me).</li><li>Us profile par Report > pretending to be me chunein.</li><li>Doston se bhi report karwayein, usse message na karein.</li><li>cybercrime.gov.in par complaint karein ya 1930 call karein.</li></ol></div>
+    <div class="card"><h2>Complaint draft</h2><select id="cType"><option value="police">Police shikayat</option><option value="cyber">Cyber crime shikayat</option></select>
+      <input id="cName" placeholder="Aapka naam"><input id="cWhen" placeholder="Kab hua? (date, time)">
+      <input id="cWho" placeholder="Aaropi: naam / number / profile link"><textarea id="cWhat" rows="3" placeholder="Kya hua?"></textarea>
+      <button id="draft">Draft banayein</button><textarea id="draftOut" rows="10" class="hide"></textarea>
+      <button id="copyDraft" class="alt hide">Copy (bhejne se pehle padhein)</button>
+    </div>
+  </section>
+
+  <section data-tab="more" class="hide">
+    <div class="card"><h2>Trusted contacts (max 3)</h2>
+      <p class="muted">Unki sehmati ke baad hi jodein.</p><div id="contacts"></div>
+      <label><input id="consent" type="checkbox" style="width:auto"> Inhone judne ki sehmati di hai</label><input id="coName" placeholder="Naam"><input id="coNum" inputmode="numeric" maxlength="10" placeholder="10 digit mobile">
+      <button id="addCo">Contact jodein</button>
+    </div>
+    <div class="card"><h2>🛡️ AWS Pehra</h2><p class="muted">Safar ka time nikal jaye to AWS khud family ko email karta hai, phone band ho tab bhi. SOS par aur battery 15% hone par email (aur set ho to SMS) bina Send dabaye jaata hai (internet chahiye; battery wala sirf Chrome/Android par, app khula ho tab). Is email me aapki aakhri location hoti hai, jo AWS par bina encryption rehti hai.</p>
+      <input id="pcode" type="password" placeholder="Pehra code (setup wala)"><button id="savePcode">Save</button></div>
+    <div class="card"><h2>Permissions pehle de dein</h2><button id="perms">Camera, mic, location jaanchein</button></div>
+    <div class="card"><h2>Family code word</h2><p class="muted">AI voice-clone scam se bachne ke liye: phone par paise maange to code word poochhein.</p>
+      <input id="code" type="password" placeholder="Code word"><button id="saveCode">Save</button>
+    </div>
+    <div class="card"><h2>App ki bhasha</h2><select id="uiLang"><option value="">Hinglish</option><option value="hi">हिन्दी</option><option value="en">English</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="pa">ਪੰਜਾਬੀ</option></select></div>
+    <div class="card"><h2>Login aur private backup</h2><p class="muted">Contacts ka backup aapke account me. Login wali reports 3 alag logon se milne par "pakki" dikhti hain.</p>
+      <input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (8+, bada-chhota akshar, ank, symbol)"><input id="otp" inputmode="numeric" placeholder="Email me aaya code">
+      <div class="grid"><button id="signup">Sign up</button><button id="confirm" class="alt">Code confirm</button><button id="login">Login</button><button id="logout" class="alt">Logout</button></div>
+      <div class="grid"><button id="backup" class="alt">Backup karein</button><button id="restore" class="alt">Wapas laayein</button></div></div>
+    <div class="card"><h2>Madad</h2>
+      <a class="btn alt" href="tel:14416">Tele-MANAS 14416</a><a class="btn alt" href="tel:1098">Childline 1098</a>
+      <p class="muted"><b>Zero FIR:</b> kisi bhi police station me FIR likhwa sakti hain. Peecha karna (stalking) aur intimate photo bina marzi share karna apradh hai.</p>
+    </div>
+  </section>
+
+  <nav><button data-go="home" class="on">SOS</button><button data-go="travel">Safar</button><button data-go="cyber">Cyber</button><button data-go="more">Aur</button></nav>
+</main>
+
+<div id="overlay" class="hide"></div>
+<div id="toast" class="hide"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="extra.js"></script>
+</body></html>

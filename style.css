@@ -1,0 +1,35 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#1d1030;color:#fff;max-width:480px;margin:auto;padding:12px 12px 80px}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-bottom:8px}
+p,li{line-height:1.45}.muted{color:#bfb0d6;font-size:.85rem}
+.card{background:#2b1a45;border-radius:14px;padding:14px;margin:10px 0}
+button,.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px;margin:6px 0;font-size:1rem;background:#6d3fc0;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+.alt{background:#43305f}.red{background:#d6204f}.green{background:#16795a}
+#sos{width:190px;height:190px;border-radius:50%;margin:14px auto;font-size:2.4rem;font-weight:800;background:#d6204f;box-shadow:0 0 0 12px #d6204f33}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button,.grid .btn{margin:0}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #5b4480;background:#160b26;color:#fff;font-size:1rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#130921;max-width:480px;margin:auto}
+nav button{margin:0;border-radius:0;background:none;font-size:.85rem;padding:14px 4px}nav button.on{background:#6d3fc0}
+.hide{display:none!important}
+#calc{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;max-width:480px;margin:auto}
+#disp{font-size:3rem;text-align:right;padding:16px;overflow:hidden}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#keys button{margin:0;background:#333;padding:20px 0;font-size:1.4rem;border-radius:40px}
+#overlay{position:fixed;inset:0;background:#160b26f5;z-index:10;display:flex;flex-direction:column;justify-content:center;padding:20px;text-align:center;max-width:480px;margin:auto;overflow:auto}
+.big{font-size:5rem;font-weight:800}
+#toast{position:fixed;left:12px;right:12px;bottom:66px;background:#fff;color:#111;border-radius:10px;padding:12px;z-index:11;max-width:456px;margin:auto}
+img.prev{max-width:100%;border-radius:10px;margin:6px 0}audio{width:100%}
+#map{height:300px;border-radius:12px;margin:6px 0;z-index:0}label{display:block;margin:6px 0}
+
+/* halka theme (calculator kaala hi rehta hai) */
+body{background:#f5f3f8;color:#26222f}
+h1,h2{color:#4b2e83}.muted{color:#655f73}
+.card{background:#fff;box-shadow:0 1px 4px #2a1a4a1a}
+button,.btn{background:#5e42a6;color:#fff}
+.alt{background:#e9e4f5;color:#34215f}.red{background:#c92a4f;color:#fff}.green{background:#177557;color:#fff}
+#sos{background:#c92a4f;box-shadow:0 0 0 12px #c92a4f26}
+input,textarea,select{background:#fff;color:#26222f;border:1px solid #cfc8de}
+nav{background:#fff;box-shadow:0 -1px 6px #2a1a4a1f}nav button{background:none;color:#4b2e83}nav button.on{background:#5e42a6;color:#fff}
+#overlay{background:#f5f3f8fa}
+#toast{background:#26222f;color:#fff}
+#calc{color:#fff}#calc #keys button{background:#333;color:#fff}
